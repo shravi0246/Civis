@@ -2,17 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import './Index.css';
 
 export default function Index() {
-    // 1. Loading screen state (3-second timer or click to dismiss)
-    const [loading, setLoading] = useState(true);
-
-    useEffect(() => {
-        const timer = setTimeout(() => {
-            setLoading(false);
-        }, 3000);
-        return () => clearTimeout(timer);
-    }, []);
-
-    // 2. Mobile navigation toggle state
+    // 1. Mobile navigation toggle state
     const [menuActive, setMenuActive] = useState(false);
     const navRef = useRef(null);
 
@@ -181,29 +171,6 @@ export default function Index() {
             {toastMessage && (
                 <div className="civic-toast" role="alert">
                     <span>{toastMessage}</span>
-                </div>
-            )}
-
-            {/* 1. LOADING SCREEN WITH VISIBLE BACKGROUND IMAGE */}
-            {loading && (
-                <div
-                    id="loading-screen"
-                    onClick={() => setLoading(false)}
-                    style={{ cursor: 'pointer' }}
-                    title="Click to dismiss loader"
-                    role="button"
-                    tabIndex={0}
-                    onKeyDown={(e) => {
-                        if (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape') setLoading(false);
-                    }}
-                >
-                    <div className="loader"></div>
-                    <p className="loader-text">
-                        Loading <span style={{ color: '#ffd000' }}>CivicShield</span>...
-                    </p>
-                    <span style={{ color: 'rgba(255,255,255,0.7)', fontSize: '12px', marginTop: '10px' }}>
-                        Click anywhere to open immediately
-                    </span>
                 </div>
             )}
 
