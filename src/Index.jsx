@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import './Index.css';
 
 export default function Index() {
@@ -6,29 +7,21 @@ export default function Index() {
     const [menuActive, setMenuActive] = useState(false);
     const navRef = useRef(null);
 
-    const toggleMenu = () => {
-        setMenuActive((prev) => !prev);
-    };
+    const toggleMenu = () => setMenuActive((prev) => !prev);
+    const closeMenu = () => setMenuActive(false);
 
-    const closeMenu = () => {
-        setMenuActive(false);
-    };
-
-    // Close menu when clicking outside or pressing Escape
     useEffect(() => {
         const handleClickOutside = (e) => {
             if (menuActive && navRef.current && !navRef.current.contains(e.target)) {
                 setMenuActive(false);
             }
         };
-
         const handleKeyDown = (e) => {
             if (e.key === 'Escape') {
                 if (menuActive) setMenuActive(false);
                 if (sosModalOpen) setSosModalOpen(false);
             }
         };
-
         document.addEventListener('mousedown', handleClickOutside);
         document.addEventListener('keydown', handleKeyDown);
         return () => {
@@ -159,57 +152,45 @@ export default function Index() {
                             </div>
                         </div>
                         <div className="sos-modal-footer">
-                            <a href="emergency.html" className="btn-view-all-emergency" onClick={closeMenu}>
+                            <Link to="/emergency" className="btn-view-all-emergency" onClick={closeMenu}>
                                 View All Emergency Contacts &rarr;
-                            </a>
+                            </Link>
                         </div>
                     </div>
                 </div>
             )}
 
-            {/* TOAST FEEDBACK NOTIFICATION */}
             {toastMessage && (
                 <div className="civic-toast" role="alert">
                     <span>{toastMessage}</span>
                 </div>
             )}
 
-            {/* 2. NAVIGATION BAR */}
             <header className="navbar" ref={navRef}>
-                <a href="index.html" className="logo" onClick={closeMenu}>
+                <Link to="/" className="logo" onClick={closeMenu}>
                     <span className="logo-box">CS</span>
                     CivicShield
-                </a>
-
-                {/* Hamburger button for mobile screens */}
-                <button
-                    className="hamburger"
-                    onClick={toggleMenu}
-                    aria-label="Toggle menu"
-                    aria-expanded={menuActive}
-                    type="button"
-                >
+                </Link>
+                <button className="hamburger" onClick={toggleMenu} aria-label="Toggle menu" aria-expanded={menuActive} type="button">
                     <span></span>
                     <span></span>
                     <span></span>
                 </button>
-
-                {/* Menu Links */}
-                <nav className={`nav-links ${menuActive ? 'active' : ''}`} id="nav-links">
-                    <a href="index.html" className="active" onClick={closeMenu}>Home</a>
-                    <a href="report.html" onClick={closeMenu}>Report</a>
-                    <a href="track.html" onClick={closeMenu}>Track</a>
-                    <a href="safety-tips.html" onClick={closeMenu}>Safety Tips</a>
-                    <a href="nearby-services.html" onClick={closeMenu}>Nearby Services</a>
-                    <a href="emergency.html" onClick={closeMenu}>Emergency</a>
-                    <a href="about.html" onClick={closeMenu}>About</a>
+                <nav className={'nav-links ' + (menuActive ? 'active' : '')} id="nav-links">
+                    <Link to="/" className="active" onClick={closeMenu}>Home</Link>
+                    <Link to="/report" onClick={closeMenu}>Report</Link>
+                    <Link to="/track" onClick={closeMenu}>Track</Link>
+                    <Link to="/safety-tips" onClick={closeMenu}>Safety Tips</Link>
+                    <Link to="/nearby-services" onClick={closeMenu}>Nearby Services</Link>
+                    <Link to="/emergency" onClick={closeMenu}>Emergency</Link>
+                    <Link to="/about" onClick={closeMenu}>About</Link>
                 </nav>
             </header>
 
             {/* 3. HOMEPAGE / HERO SECTION WITH CRIME BACKGROUND & LOOPING VIDEO */}
             <section className="hero">
                 {/* Background Video for Hero Section */}
-                <video className="hero-bg-video" autoPlay muted loop playsInline poster="/images/crime-loading-bg.jpg">
+                <video className="hero-bg-video" autoPlay muted loop playsInline poster="/images/crimeloading.jpeg">
                     <source src="/images/crime-hero-bg.webm" type="video/webm" />
                 </video>
                 <div className="hero-overlay"></div>
@@ -223,8 +204,8 @@ export default function Index() {
                             Report incidents quickly, protect your community, and track the status of your reports in real-time. CivicShield provides a simple and secure way to report crimes.
                         </p>
                         <div className="hero-buttons">
-                            <a href="report.html" className="btn-red">Report Crime &rarr;</a>
-                            <a href="track.html" className="btn-outline">Track Report</a>
+                            <Link to="/report" className="btn-red">Report Crime &rarr;</Link>
+                            <Link to="/track" className="btn-outline">Track Report</Link>
                         </div>
                     </div>
                 </div>
@@ -246,7 +227,7 @@ export default function Index() {
                         <p>
                             Easily submit incident details through an intuitive form. Provide the crime type, location, date, and description in just a few clicks.
                         </p>
-                        <a href="report.html">Report Incident &rarr;</a>
+                        <Link to="/report">Report Incident &rarr;</Link>
                     </div>
 
                     {/* Card 2: Easy Tracking */}
@@ -256,7 +237,7 @@ export default function Index() {
                         <p>
                             Stay updated on your complaint. Enter your unique report reference ID at any time to monitor the progress of your investigation.
                         </p>
-                        <a href="track.html">Track Progress &rarr;</a>
+                        <Link to="/track">Track Progress &rarr;</Link>
                     </div>
 
                     {/* Card 3: Emergency Support */}
@@ -266,7 +247,7 @@ export default function Index() {
                         <p>
                             Get instant access to vital emergency contact numbers, including Police, Ambulance, and Women Safety Helplines when urgent help is needed.
                         </p>
-                        <a href="emergency.html">Get Emergency Help &rarr;</a>
+                        <Link to="/emergency">Get Emergency Help &rarr;</Link>
                     </div>
 
                     {/* Card 4: Safety Tips & Guidelines */}
@@ -276,7 +257,7 @@ export default function Index() {
                         <p>
                             Learn best practices for street awareness, digital scam prevention, home deadbolt security, and family emergency preparedness.
                         </p>
-                        <a href="safety-tips.html">Read Safety Guides &rarr;</a>
+                        <Link to="/safety-tips">Read Safety Guides &rarr;</Link>
                     </div>
                 </div>
             </section>
@@ -294,32 +275,24 @@ export default function Index() {
                 </div>
             </section>
 
-            {/* 6. EXPANDED SIMPLE FOOTER */}
             <footer>
                 <div className="footer-grid">
-                    {/* Col 1: Brand & Desc */}
                     <div className="footer-col">
                         <h4>CivicShield</h4>
-                        <p>
-                            A digital community safety and crime reporting portal concept designed as a college academic demonstration project.
-                        </p>
+                        <p>A digital community safety and crime reporting portal concept designed as a college academic demonstration project.</p>
                     </div>
-
-                    {/* Col 2: Navigation Links */}
                     <div className="footer-col">
                         <h4>Quick Navigation</h4>
                         <ul>
-                            <li><a href="index.html">Home</a></li>
-                            <li><a href="report.html">Report Incident</a></li>
-                            <li><a href="track.html">Track Complaint</a></li>
-                            <li><a href="safety-tips.html">Safety Tips</a></li>
-                            <li><a href="nearby-services.html">Nearby Services</a></li>
-                            <li><a href="emergency.html">Emergency Helplines</a></li>
-                            <li><a href="about.html">About Project</a></li>
+                            <li><Link to="/">Home</Link></li>
+                            <li><Link to="/report">Report Incident</Link></li>
+                            <li><Link to="/track">Track Complaint</Link></li>
+                            <li><Link to="/safety-tips">Safety Tips</Link></li>
+                            <li><Link to="/nearby-services">Nearby Services</Link></li>
+                            <li><Link to="/emergency">Emergency Helplines</Link></li>
+                            <li><Link to="/about">About Project</Link></li>
                         </ul>
                     </div>
-
-                    {/* Col 3: Direct Helplines */}
                     <div className="footer-col">
                         <h4>Emergency Numbers</h4>
                         <ul>
@@ -329,19 +302,12 @@ export default function Index() {
                             <li><a href="tel:112">National Helpline: 112</a></li>
                         </ul>
                     </div>
-
-                    {/* Col 4: Project Disclaimer */}
                     <div className="footer-col">
                         <h4>Safety Notice</h4>
-                        <p>
-                            For life-threatening situations, crimes in progress, or urgent ambulance needs, always dial official emergency services immediately.
-                        </p>
+                        <p>For life-threatening situations, crimes in progress, or urgent ambulance needs, always dial official emergency services immediately.</p>
                     </div>
                 </div>
-
-                <p className="copyright">
-                    &copy; 2026 CivicShield | Student Project. All rights reserved.
-                </p>
+                <p className="copyright">&copy; 2026 CivicShield | Student Project. All rights reserved.</p>
             </footer>
         </div>
     );

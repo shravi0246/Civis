@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import './Report.css';
 
 const DRAFT_KEY = 'civicshield_report_draft';
@@ -314,15 +315,15 @@ export default function Report() {
 
     return (
         <div>
-            <a href="emergency.html" className="floating-sos" title="Emergency SOS - Click for Immediate Help">
+            <Link to="/emergency" className="floating-sos" title="Emergency SOS - Click for Immediate Help">
                 SOS
-            </a>
+            </Link>
 
             <header className="navbar" ref={navRef}>
-                <a href="index.html" className="logo" onClick={closeMenu}>
+                <Link to="/" className="logo" onClick={closeMenu}>
                     <span className="logo-box">CS</span>
                     CivicShield
-                </a>
+                </Link>
 
                 <button className="hamburger" onClick={toggleMenu} aria-label="Toggle menu" type="button">
                     <span></span>
@@ -331,13 +332,13 @@ export default function Report() {
                 </button>
 
                 <nav className={'nav-links' + (menuActive ? ' active' : '')} id="nav-links">
-                    <a href="index.html" onClick={closeMenu}>Home</a>
-                    <a href="report.html" className="active" onClick={closeMenu}>Report</a>
-                    <a href="track.html" onClick={closeMenu}>Track</a>
-                    <a href="safety-tips.html" onClick={closeMenu}>Safety Tips</a>
-                    <a href="nearby-services.html" onClick={closeMenu}>Nearby Services</a>
-                    <a href="emergency.html" onClick={closeMenu}>Emergency</a>
-                    <a href="about.html" onClick={closeMenu}>About</a>
+                    <Link to="/" onClick={closeMenu}>Home</Link>
+                    <Link to="/report" className="active" onClick={closeMenu}>Report</Link>
+                    <Link to="/track" onClick={closeMenu}>Track</Link>
+                    <Link to="/safety-tips" onClick={closeMenu}>Safety Tips</Link>
+                    <Link to="/nearby-services" onClick={closeMenu}>Nearby Services</Link>
+                    <Link to="/emergency" onClick={closeMenu}>Emergency</Link>
+                    <Link to="/about" onClick={closeMenu}>About</Link>
                 </nav>
             </header>
 
@@ -503,7 +504,7 @@ export default function Report() {
                             <p className="success-instructions">Please save this ID to track your complaint in real time.</p>
 
                             <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
-                                <a href={'track.html?id=' + encodeURIComponent(successId)} id="track-link-btn" className="btn-track-success">Track Report &rarr;</a>
+                                <Link to={`/track?id=${encodeURIComponent(successId)}`} id="track-link-btn" className="btn-track-success">Track Report &rarr;</Link>
                                 <button type="button" onClick={submitAnotherReport}
                                     style={{ background: '#0b1220', color: '#ffffff', border: 'none', padding: '10px 18px', borderRadius: '5px', fontWeight: 'bold', cursor: 'pointer' }}>
                                     Submit Another Report
@@ -526,12 +527,12 @@ export default function Report() {
                     <div className="footer-col">
                         <h4>Navigation</h4>
                         <ul>
-                            <li><a href="index.html">Home</a></li>
-                            <li><a href="report.html">Report Crime</a></li>
-                            <li><a href="track.html">Track Complaint</a></li>
-                            <li><a href="safety-tips.html">Safety Tips</a></li>
-                            <li><a href="nearby-services.html">Nearby Services</a></li>
-                            <li><a href="about.html">About Project</a></li>
+                            <li><Link to="/">Home</Link></li>
+                            <li><Link to="/report">Report Crime</Link></li>
+                            <li><Link to="/track">Track Complaint</Link></li>
+                            <li><Link to="/safety-tips">Safety Tips</Link></li>
+                            <li><Link to="/nearby-services">Nearby Services</Link></li>
+                            <li><Link to="/about">About Project</Link></li>
                         </ul>
                     </div>
                     <div className="footer-col">
